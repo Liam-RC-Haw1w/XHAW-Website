@@ -1,1 +1,2 @@
-# XHAW-Website
+# XHAW Website
+

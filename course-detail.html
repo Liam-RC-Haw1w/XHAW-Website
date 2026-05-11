@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Empowering the Nation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="course-detail.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo-section">
+                <img src="images/logo.png" alt="Logo" class="logo-img">
+                <div class="brand-text">
+                    <h1>Empowering the Nation</h1>
+                    <p>Skills Training Since 2022</p>
+                </div>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="six-month-courses.html">6-Month Courses</a></li>
+                <li><a href="six-week-courses.html">6-Week Courses</a></li>
+                <li><a href="calculate-fees.html">Calculate Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="margin-bottom: 1.5rem;">
+            <a href="javascript:history.back()" style="color: #2b3d70; font-weight: 600; text-decoration: none;">← Back to Courses</a>
+        </div>
+
+        <div id="course-content"></div>
+
+        <div class="cta-section">
+            <h3>Ready to Enroll?</h3>
+            <p>Get a personalized quote and discover how much you can save by enrolling in multiple courses!</p>
+            <a href="calculate-fees.html" class="btn btn-white">Calculate Your Fees</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Empowering the Nation</h3>
+            <p style="margin-bottom: 1rem;">Building Skills, Creating Opportunities Since 2022</p>
+            <p>© 2026 Empowering the Nation. Founded by Precious Radebe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/courses-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('id');
+        const course = getCourseById(courseId);
+        const contentDiv = document.getElementById('course-content');
+
+        if (!course) {
+            contentDiv.innerHTML = `
+                <div class="card" style="text-align: center;">
+                    <h2>Course Not Found</h2>
+                    <p>The course you're looking for doesn't exist.</p>
+                    <a href="index.html" class="btn btn-primary">Back to Home</a>
+                </div>
+            `;
+        } else {
+            const isSixMonth = course.fee === 1500;
+            const headerBg = isSixMonth ? 'background: linear-gradient(to right, #2b3d70, #1f2d52);' : 'background: linear-gradient(to right, #2563eb, #1d4ed8);';
+            const accentColor = isSixMonth ? '#2b3d70' : '#2563eb';
+            
+            document.title = `${course.name} - Empowering the Nation`;
+
+            contentDiv.innerHTML = `
+                <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 2rem;">
+                    <div style="${headerBg} color: white; padding: 3rem 2rem;">
+                        <div style="background: rgba(255,255,255,0.2); display: inline-block; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.875rem; margin-bottom: 1rem;">
+                            ${isSixMonth ? 'Six-Month Programme' : 'Six-Week Programme'}
+                        </div>
+                        <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem;">${course.name}</h1>
+                        <div style="display: flex; gap: 2rem; font-size: 1.125rem;">
+                            <span>⏱️ ${course.duration}</span>
+                            <span style="font-size: 1.5rem; font-weight: bold;">R${course.fee}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Course Purpose</h2>
+                    <p style="font-size: 1.125rem; color: #475569; line-height: 1.8; margin-bottom: 2rem;">
+                        ${course.purpose}
+                    </p>
+
+                    <h2>What You'll Learn</h2>
+                    <div style="display: grid; gap: 0.75rem;">
+                        ${course.content.map(item => `
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <span style="color: ${accentColor}; font-size: 1.25rem;">✓</span>
+                                <span style="color: #475569;">${item}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="margin-bottom: 1.5rem;">Programme Benefits</h2>
+                    <div class="grid grid-2">
+                        <div style="background: ${isSixMonth ? '#f8fafc' : '#eff6ff'}; padding: 1.5rem; border-radius: 0.75rem;">
+                            <h3 style="color: ${isSixMonth ? '#1e293b' : '#1e3a8a'}; margin-bottom: 0.5rem;">Enhanced Employability</h3>
+                            <p style="color: ${accentColor}; font-size: 0.875rem;">Become more marketable and competitive in the job market</p>
+                        </div>
+                        <div style="background: ${isSixMonth ? '#f8fafc' : '#eff6ff'}; padding: 1.5rem; border-radius: 0.75rem;">
+                            <h3 style="color: ${isSixMonth ? '#1e293b' : '#1e3a8a'}; margin-bottom: 0.5rem;">Higher Earning Potential</h3>
+                            <p style="color: ${accentColor}; font-size: 0.875rem;">Command higher rates with your newly acquired skills</p>
+                        </div>
+                        <div style="background: ${isSixMonth ? '#f8fafc' : '#eff6ff'}; padding: 1.5rem; border-radius: 0.75rem;">
+                            <h3 style="color: ${isSixMonth ? '#1e293b' : '#1e3a8a'}; margin-bottom: 0.5rem;">Entrepreneurship Opportunity</h3>
+                            <p style="color: ${accentColor}; font-size: 0.875rem;">Start your own small business with these skills</p>
+                        </div>
+                        <div style="background: ${isSixMonth ? '#f8fafc' : '#eff6ff'}; padding: 1.5rem; border-radius: 0.75rem;">
+                            <h3 style="color: ${isSixMonth ? '#1e293b' : '#1e3a8a'}; margin-bottom: 0.5rem;">Practical Training</h3>
+                            <p style="color: ${accentColor}; font-size: 0.875rem;">Hands-on experience you can apply immediately</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

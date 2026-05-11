@@ -1,0 +1,28 @@
+.course-meta {
+    display: flex;
+    gap: 1rem;
+    color: #e2e8f0;
+    font-size: 0.875rem;
+}
+
+.course-content-preview {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+}
+
+.course-content-preview li {
+    padding: 0.25rem 0;
+    color: #475569;
+    font-size: 0.875rem;
+}
+
+.grid-3 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

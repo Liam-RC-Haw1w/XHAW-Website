@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Fees - Empowering the Nation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calculator.css">
+    <style>
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b; }
+        .form-control { width: 100%; padding: 0.75rem; border: 2px solid #cbd5e1; border-radius: 0.5rem; font-size: 1rem; }
+        .form-control:focus { outline: none; border-color: #f59e0b; }
+        .form-control.error { border-color: #ef4444; }
+        .error-message { color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem; }
+        .checkbox-label { border: 2px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; margin-bottom: 0.75rem; cursor: pointer; display: flex; align-items: flex-start; gap: 0.75rem; transition: all 0.3s; }
+        .checkbox-label:hover { background-color: #f8fafc; }
+        .checkbox-label.selected { border-color: #2b3d70; background-color: #f8fafc; }
+        .checkbox-label input { width: 1.25rem; height: 1.25rem; cursor: pointer; accent-color: #2b3d70; }
+        .summary-box { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 100px; }
+        .calc-row { display: flex; justify-content: space-between; padding: 0.5rem 0; }
+        .calc-row.total { border-top: 2px solid #cbd5e1; padding-top: 1rem; margin-top: 0.5rem; font-size: 1.25rem; font-weight: bold; }
+        .calc-row.discount { color: #22c55e; font-weight: 600; }
+        .discount-info { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; font-size: 0.875rem; }
+        .success-msg { background: #d1fae5; border: 1px solid #22c55e; border-radius: 0.5rem; padding: 1rem; margin-top: 1rem; color: #065f46; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo-section">
+                <img src="images/Empowering The Nation Logo.png" alt="Logo" class="logo-img">
+                <div class="brand-text">
+                    <h1>Empowering the Nation</h1>
+                    <p>Skills Training Since 2022</p>
+                </div>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="six-month-courses.html">6-Month Courses</a></li>
+                <li><a href="six-week-courses.html">6-Week Courses</a></li>
+                <li><a href="calculate-fees.html">Calculate Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+    </nav>
+
+    <div class="container" style="background: linear-gradient(to bottom right, #fef3c7, #fed7aa); min-height: calc(100vh - 80px); padding: 3rem 1.5rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h1>Calculate Your Fees</h1>
+                <p style="color: #475569;">Get a personalized quote for your training</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <div>
+                    <div class="card">
+                        <h2>Your Information</h2>
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                            <div id="name-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="0123456789">
+                            <div id="phone-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" placeholder="your.email@example.com">
+                            <div id="email-error"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Select Courses *</h2>
+                        <p style="color: #475569; font-size: 0.875rem; margin-bottom: 1.5rem;">Choose one or more courses. The more you select, the more you save!</p>
+                        <div id="course-error"></div>
+                        <h3 style="font-weight: 600; color: #475569; margin-bottom: 1rem;">Six-Month Courses (R1,500 each)</h3>
+                        <div id="six-month-courses"></div>
+                        <h3 style="font-weight: 600; color: #475569; margin: 2rem 0 1rem;">Six-Week Courses (R750 each)</h3>
+                        <div id="six-week-courses"></div>
+                        <button onclick="calculateFees()" class="btn" style="width: 100%; margin-top: 2rem; background: linear-gradient(to right, #f59e0b, #fbbf24); color: white; font-size: 1.125rem; padding: 1rem;">Calculate Total Fees</button>
+                    </div>
+                </div>
+
+                <div class="summary-box" id="summary-box">
+                    <h3>Fee Summary</h3>
+                    <div id="summary-content">
+                        <div style="text-align: center; padding: 2rem 0; color: #94a3b8;">
+                            <p>Select courses to see your quote</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Empowering the Nation</h3>
+            <p style="margin-bottom: 1rem;">Building Skills, Creating Opportunities Since 2022</p>
+            <p>© 2026 Empowering the Nation. Founded by Precious Radebe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/courses-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let selectedCourses = [];
+        let showQuote = false;
+
+        // Render courses
+        sixMonthCourses.forEach(course => {
+            const label = document.createElement('label');
+            label.className = 'checkbox-label';
+            label.id = `course-${course.id}`;
+            label.innerHTML = `
+                <input type="checkbox" value="${course.id}" onchange="toggleCourse('${course.id}')">
+                <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">${course.name}</span>
+                        <span style="font-weight: 600; color: #2b3d70;">R${course.fee}</span>
+                    </div>
+                    <p style="font-size: 0.875rem; color: #475569; margin: 0.25rem 0 0 0;">${course.purpose}</p>
+                </div>
+            `;
+            document.getElementById('six-month-courses').appendChild(label);
+        });
+
+        sixWeekCourses.forEach(course => {
+            const label = document.createElement('label');
+            label.className = 'checkbox-label';
+            label.id = `course-${course.id}`;
+            label.innerHTML = `
+                <input type="checkbox" value="${course.id}" onchange="toggleCourse('${course.id}')">
+                <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 600;">${course.name}</span>
+                        <span style="font-weight: 600; color: #2b3d70;">R${course.fee}</span>
+                    </div>
+                    <p style="font-size: 0.875rem; color: #475569; margin: 0.25rem 0 0 0;">${course.purpose}</p>
+                </div>
+            `;
+            document.getElementById('six-week-courses').appendChild(label);
+        });
+
+        function toggleCourse(id) {
+            const index = selectedCourses.indexOf(id);
+            const label = document.getElementById(`course-${id}`);
+            if (index > -1) {
+                selectedCourses.splice(index, 1);
+                label.classList.remove('selected');
+            } else {
+                selectedCourses.push(id);
+                label.classList.add('selected');
+            }
+            updateSummary();
+        }
+
+        function updateSummary() {
+            if (selectedCourses.length === 0) {
+                document.getElementById('summary-content').innerHTML = '<div style="text-align: center; padding: 2rem 0; color: #94a3b8;"><p>Select courses to see your quote</p></div>';
+                return;
+            }
+
+            const subtotal = selectedCourses.reduce((sum, id) => {
+                const course = getCourseById(id);
+                return sum + (course ? course.fee : 0);
+            }, 0);
+
+            const numCourses = selectedCourses.length;
+            let discountRate = 0;
+            if (numCourses === 2) discountRate = 0.05;
+            else if (numCourses === 3) discountRate = 0.10;
+            else if (numCourses > 3) discountRate = 0.15;
+
+            const discount = subtotal * discountRate;
+            const afterDiscount = subtotal - discount;
+            const vat = afterDiscount * 0.15;
+            const total = afterDiscount + vat;
+
+            let html = '<div><p style="font-size: 0.875rem; font-weight: 600; color: #475569; margin-bottom: 0.5rem;">Selected Courses:</p>';
+            selectedCourses.forEach(id => {
+                const course = getCourseById(id);
+                if (course) html += `<div style="font-size: 0.875rem; margin: 0.25rem 0;">✓ ${course.name}</div>`;
+            });
+            html += '</div><div style="border-top: 1px solid #cbd5e1; padding-top: 1rem; margin-top: 1rem;">';
+            html += `<div class="calc-row"><span>Subtotal:</span><span>R${subtotal.toFixed(2)}</span></div>`;
+            if (discountRate > 0) {
+                html += `<div class="calc-row discount"><span>Discount (${(discountRate * 100).toFixed(0)}%):</span><span>-R${discount.toFixed(2)}</span></div>`;
+            }
+            html += `<div class="calc-row"><span>After Discount:</span><span>R${afterDiscount.toFixed(2)}</span></div>`;
+            html += `<div class="calc-row"><span>VAT (15%):</span><span>R${vat.toFixed(2)}</span></div>`;
+            html += `<div class="calc-row total"><span>Total:</span><span>R${total.toFixed(2)}</span></div>`;
+            html += '</div><div class="discount-info"><p style="font-weight: 600; margin-bottom: 0.5rem;">Discount Tiers:</p><ul style="margin: 0; padding-left: 1.5rem;"><li>2 courses: 5% off</li><li>3 courses: 10% off</li><li>4+ courses: 15% off</li></ul></div>';
+            if (showQuote) {
+                const email = document.getElementById('email').value;
+                html += `<div class="success-msg"><p style="font-weight: 600; margin-bottom: 0.5rem;">Quote Generated!</p><p style="font-size: 0.875rem;">A consultant will contact you at ${email}</p></div>`;
+            }
+            document.getElementById('summary-content').innerHTML = html;
+        }
+
+        function calculateFees() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            let valid = true;
+            document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+            document.querySelectorAll('[id$="-error"]').forEach(el => el.innerHTML = '');
+
+            if (!name) {
+                document.getElementById('name').classList.add('error');
+                document.getElementById('name-error').innerHTML = '<p class="error-message">Name is required</p>';
+                valid = false;
+            }
+
+            if (!phone) {
+                document.getElementById('phone').classList.add('error');
+                document.getElementById('phone-error').innerHTML = '<p class="error-message">Phone is required</p>';
+                valid = false;
+            } else if (!/^\d{10}$/.test(phone.replace(/\s/g, ''))) {
+                document.getElementById('phone').classList.add('error');
+                document.getElementById('phone-error').innerHTML = '<p class="error-message">Enter valid 10-digit number</p>';
+                valid = false;
+            }
+
+            if (!email) {
+                document.getElementById('email').classList.add('error');
+                document.getElementById('email-error').innerHTML = '<p class="error-message">Email is required</p>';
+                valid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('email').classList.add('error');
+                document.getElementById('email-error').innerHTML = '<p class="error-message">Enter valid email</p>';
+                valid = false;
+            }
+
+            if (selectedCourses.length === 0) {
+                document.getElementById('course-error').innerHTML = '<div style="background: #fee2e2; border: 1px solid #ef4444; border-radius: 0.5rem; padding: 0.75rem; margin-bottom: 1rem;"><p class="error-message">⚠️ Select at least one course</p></div>';
+                valid = false;
+            }
+
+            if (valid) {
+                showQuote = true;
+                updateSummary();
+                document.getElementById('summary-box').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

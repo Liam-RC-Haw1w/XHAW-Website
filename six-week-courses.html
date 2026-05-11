@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Six-Week Courses - Empowering the Nation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="courses.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo-section">
+                <img src="images/Empowering The Nation Logo.png" alt="Logo" class="logo-img">
+                <div class="brand-text">
+                    <h1>Empowering the Nation</h1>
+                    <p>Skills Training Since 2022</p>
+                </div>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="six-month-courses.html">6-Month Courses</a></li>
+                <li><a href="six-week-courses.html">6-Week Courses</a></li>
+                <li><a href="calculate-fees.html">Calculate Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Six-Week Courses</h2>
+            <p style="font-size: 1.125rem; color: #475569;">
+                Our short skills training programmes are focused on practical, marketable skills 
+                that you can apply immediately. Perfect for those looking to upskill quickly or 
+                add complementary skills to their portfolio.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;" id="courses-container"></div>
+
+        <div class="card" style="text-align: center;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Ready to Enroll?</h3>
+            <p style="color: #475569; margin-bottom: 1.5rem;">
+                Combine courses from both programmes to maximize your savings!
+            </p>
+            <a href="calculate-fees.html" class="btn" style="background: linear-gradient(to right, #2563eb, #1d4ed8); color: white;">Calculate Your Fees →</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Empowering the Nation</h3>
+            <p style="margin-bottom: 1rem;">Building Skills, Creating Opportunities Since 2022</p>
+            <p>© 2026 Empowering the Nation. Founded by Precious Radebe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/courses-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const container = document.getElementById('courses-container');
+        sixWeekCourses.forEach(course => {
+            const card = document.createElement('a');
+            card.href = `course-detail.html?id=${course.id}`;
+            card.className = 'course-card';
+            card.innerHTML = `
+                <div class="course-card-header six-week">
+                    <h3>${course.name}</h3>
+                    <div style="display: flex; gap: 1rem; color: #dbeafe; font-size: 0.875rem; margin-top: 0.5rem;">
+                        <span>${course.duration}</span>
+                        <span>R${course.fee}</span>
+                    </div>
+                </div>
+                <div class="course-card-body">
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Purpose:</h4>
+                    <p style="color: #475569; margin-bottom: 1rem;">${course.purpose}</p>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Course Content:</h4>
+                    <ul style="list-style: none; margin: 0; padding: 0;">
+                        ${course.content.slice(0, 3).map(item => `<li style="padding: 0.25rem 0; color: #475569; font-size: 0.875rem;">• ${item}</li>`).join('')}
+                        ${course.content.length > 3 ? `<li style="color: #2563eb; font-weight: 600; padding: 0.25rem 0; font-size: 0.875rem;">+ ${course.content.length - 3} more topics</li>` : ''}
+                    </ul>
+                    <div style="color: #2563eb; font-weight: 600; margin-top: 1rem;">View Full Details →</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Empowering the Nation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contact.css">
+    <style>
+        .venue-btn { width: 100%; text-align: left; padding: 1rem; border: 2px solid #cbd5e1; border-radius: 0.5rem; background: white; cursor: pointer; margin-bottom: 0.75rem; transition: all 0.3s; }
+        .venue-btn:hover { background: #f8fafc; border-color: #64748b; }
+        .venue-btn.active { border-color: #2b3d70; background: #f8fafc; }
+        .venue-details { background: linear-gradient(to right, #334155, #1e293b); color: white; padding: 2rem; border-radius: 1rem 1rem 0 0; }
+        .venue-info { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
+        .map-iframe { width: 100%; height: 400px; border: none; border-radius: 0.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo-section">
+                <img src="images/Empowering The Nation Logo.png" alt="Logo" class="logo-img">
+                <div class="brand-text">
+                    <h1>Empowering the Nation</h1>
+                    <p>Skills Training Since 2022</p>
+                </div>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="six-month-courses.html">6-Month Courses</a></li>
+                <li><a href="six-week-courses.html">6-Week Courses</a></li>
+                <li><a href="calculate-fees.html">Calculate Fees</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><span>☰</span></button>
+        </div>
+    </nav>
+
+    <div class="container" style="background: linear-gradient(to bottom right, #f8fafc, #e0f2fe); min-height: calc(100vh - 80px); padding: 3rem 1.5rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="card">
+                <h1>Contact Us</h1>
+                <p style="font-size: 1.125rem; color: #475569;">Get in touch with us at any of our three Johannesburg locations!</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                <div>
+                    <div class="card">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Our Locations</h2>
+                        <p style="font-size: 0.875rem; color: #475569; margin-bottom: 1rem;">Select a campus:</p>
+                        <div id="venue-buttons"></div>
+                        
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; margin-top: 2rem;">
+                            <h3 style="font-weight: 600; margin-bottom: 0.75rem;">⏰ Operating Hours</h3>
+                            <p style="font-size: 0.875rem; margin: 0.25rem 0;">Mon-Fri: 8:00 AM - 5:00 PM</p>
+                            <p style="font-size: 0.875rem; margin: 0.25rem 0;">Saturday: 9:00 AM - 1:00 PM</p>
+                            <p style="font-size: 0.875rem; margin: 0.25rem 0;">Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div class="venue-details" id="venue-details">
+                            <h2 id="venue-name" style="font-size: 1.875rem; margin-bottom: 1.5rem;"></h2>
+                            <div class="venue-info">
+                                <span>📍</span>
+                                <div>
+                                    <p style="font-weight: 600; margin-bottom: 0.25rem;">Address</p>
+                                    <p id="venue-address" style="color: #cbd5e1;"></p>
+                                </div>
+                            </div>
+                            <div class="venue-info">
+                                <span>📞</span>
+                                <div>
+                                    <p style="font-weight: 600; margin-bottom: 0.25rem;">Phone</p>
+                                    <a id="venue-phone" style="color: #cbd5e1; text-decoration: none;"></a>
+                                </div>
+                            </div>
+                            <div class="venue-info">
+                                <span>📧</span>
+                                <div>
+                                    <p style="font-weight: 600; margin-bottom: 0.25rem;">Email</p>
+                                    <a id="venue-email" style="color: #cbd5e1; text-decoration: none;"></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-weight: 600; margin-bottom: 0.75rem;">Directions</h3>
+                            <iframe id="map-iframe" class="map-iframe" allowfullscreen loading="lazy"></iframe>
+                        </div>
+
+                        <div style="padding: 1.5rem; background: #f8fafc; border-top: 1px solid #cbd5e1;">
+                            <h3 style="font-weight: 600; margin-bottom: 1rem;">What to Expect</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div style="display: flex; gap: 0.75rem;">
+                                    <span>🅿️</span>
+                                    <div>
+                                        <p style="font-weight: 600; font-size: 0.875rem;">Free Parking</p>
+                                        <p style="font-size: 0.75rem; color: #475569;">Available on-site</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.75rem;">
+                                    <span>🚌</span>
+                                    <div>
+                                        <p style="font-weight: 600; font-size: 0.875rem;">Public Transport</p>
+                                        <p style="font-size: 0.75rem; color: #475569;">Easily accessible</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-section" style="margin-top: 2rem;">
+                        <h3>Ready to Get Started?</h3>
+                        <p style="color: #fef3c7; margin-bottom: 1.5rem;">Calculate your course fees and request a callback</p>
+                        <a href="calculate-fees.html" class="btn btn-white">Calculate Fees & Request Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Empowering the Nation</h3>
+            <p style="margin-bottom: 1rem;">Building Skills, Creating Opportunities Since 2022</p>
+            <p>© 2026 Empowering the Nation. Founded by Precious Radebe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const venues = [
+            {
+                id: 'braamfontein',
+                name: 'Braamfontein Campus',
+                address: '23 Jorissen Street, Braamfontein, Johannesburg, 2001',
+                phone: '011 234 5678',
+                email: 'braamfontein@empoweringthenation.co.za',
+                mapUrl: ''
+            },
+            {
+                id: 'parktown',
+                name: 'Parktown Campus',
+                address: '5 Ubla Ln, Parktown, Johannesburg, 2000, South Africa',
+                phone: '011 345 6789',
+                email: 'parktown@empoweringthenation.co.za',
+                mapUrl: ''
+            },
+            {
+                id: 'doornfontein',
+                name: 'Doornfontein Campus',
+                address: '63 Sivewright St, Doornfontein, Johannesburg, 2094, South Africa',
+                phone: '011 456 7890',
+                email: 'doornfontein@empoweringthenation.co.za',
+                mapUrl: ''
+            }
+        ];
+
+        let selectedVenue = venues[0];
+
+        // Render venue buttons
+        const buttonsDiv = document.getElementById('venue-buttons');
+        venues.forEach(venue => {
+            const btn = document.createElement('button');
+            btn.className = 'venue-btn';
+            btn.id = `btn-${venue.id}`;
+            btn.innerHTML = `
+                <div style="display: flex; gap: 0.75rem;">
+                    <span>📍</span>
+                    <div style="text-align: left;">
+                        <h3 style="font-weight: 600; margin-bottom: 0.25rem;">${venue.name}</h3>
+                        <p style="font-size: 0.875rem; color: #475569; margin: 0;">${venue.address}</p>
+                    </div>
+                </div>
+            `;
+            btn.onclick = () => selectVenue(venue.id);
+            buttonsDiv.appendChild(btn);
+        });
+
+        function selectVenue(id) {
+            selectedVenue = venues.find(v => v.id === id);
+            venues.forEach(v => {
+                const btn = document.getElementById(`btn-${v.id}`);
+                if (v.id === id) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            updateVenueDetails();
+        }
+
+        function updateVenueDetails() {
+            document.getElementById('venue-name').textContent = selectedVenue.name;
+            document.getElementById('venue-address').textContent = selectedVenue.address;
+            document.getElementById('venue-phone').textContent = selectedVenue.phone;
+            document.getElementById('venue-phone').href = `tel:${selectedVenue.phone}`;
+            document.getElementById('venue-email').textContent = selectedVenue.email;
+            document.getElementById('venue-email').href = `mailto:${selectedVenue.email}`;
+            document.getElementById('map-iframe').src = selectedVenue.mapUrl;
+        }
+
+        // Initialize
+        selectVenue('braamfontein');
+    </script>
+</body>
+</html>
